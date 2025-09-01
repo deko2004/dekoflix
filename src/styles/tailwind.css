@@ -1,0 +1,170 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Colors */
+    --color-primary: #e50914; /* Netflix red */
+    --color-primary-foreground: #ffffff; /* white */
+
+    /* Secondary Colors */
+    --color-secondary: #564d4d; /* warm neutral */
+    --color-secondary-foreground: #ffffff; /* white */
+
+    /* Accent Colors */
+    --color-accent: #46d369; /* fresh green */
+    --color-accent-foreground: #141414; /* background */
+
+    /* Background Colors */
+    --color-background: #141414; /* deep charcoal */
+    --color-surface: #1f1f1f; /* elevated surface */
+    --color-surface-foreground: #ffffff; /* white */
+
+    /* Text Colors */
+    --color-text-primary: #ffffff; /* pure white */
+    --color-text-secondary: #b3b3b3; /* muted gray */
+
+    /* State Colors */
+    --color-success: #46d369; /* fresh green */
+    --color-success-foreground: #141414; /* background */
+    --color-warning: #f5c842; /* warm amber */
+    --color-warning-foreground: #141414; /* background */
+    --color-error: #f40612; /* darker red */
+    --color-error-foreground: #ffffff; /* white */
+
+    /* Border Colors */
+    --color-border: rgba(255, 255, 255, 0.1); /* subtle white */
+    --color-border-hover: rgba(255, 255, 255, 0.2); /* hover state */
+
+    /* Shadow Colors */
+    --shadow-elevation: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-elevation-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-elevation-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+
+    /* Animation */
+    --animation-timing: cubic-bezier(0.4, 0, 0.2, 1);
+    --animation-duration-fast: 200ms;
+    --animation-duration-normal: 300ms;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: "Inter", sans-serif;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", monospace;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+    transition: all var(--animation-duration-fast) var(--animation-timing);
+  }
+
+  .btn-primary:hover {
+    background-color: #b8070f;
+    transform: scale(1.02);
+  }
+
+  .card-hover {
+    transition: all var(--animation-duration-normal) var(--animation-timing);
+  }
+
+  .card-hover:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-elevation-lg);
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--color-surface) 25%,
+      rgba(255, 255, 255, 0.1) 50%,
+      var(--color-surface) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .blur-to-sharp {
+    filter: blur(5px);
+    transition: filter var(--animation-duration-normal) var(--animation-timing);
+  }
+
+  .blur-to-sharp.loaded {
+    filter: blur(0);
+  }
+
+  .header-adaptive {
+    transition: all var(--animation-duration-normal) var(--animation-timing);
+  }
+
+  .header-adaptive.scrolled {
+    background-color: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(10px);
+  }
+}
+
+@layer utilities {
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+  }
+
+  .gradient-overlay {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(20, 20, 20, 0.7) 70%,
+      rgba(20, 20, 20, 0.9) 100%
+    );
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

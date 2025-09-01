@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Deko-Flex</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Dekoflex - Your favorite movies and TV shows"
+    />
+    <link rel="icon" href="./public/assets/images/nlogo.jpg" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- Preload LCP image (مثال: الخلفية الرئيسية) -->
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/images/bb42d137e3ad0bbcc44bc37e1c8ad00e.jpg"
+      fetchpriority="high"
+    />
+    <!-- Preconnect for fonts and APIs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.themoviedb.org" />
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+    <!-- Preload font stylesheet -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="preload"
+      as="style"
+      onload="this.rel='stylesheet'"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/index.jsx" defer></script>
+  </body>
+</html>
